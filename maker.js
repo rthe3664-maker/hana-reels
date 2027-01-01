@@ -7,7 +7,7 @@ import {CASTS} from './lang.js'
 import {resample as faster,tight,SOUND} from './sound.js'
 import {Muxer,ArrayBufferTarget} from './vendor/mp4-muxer.mjs'
 export {readStory,direct}
-export const FPS=60,RATE=24000
+export const FPS=30,RATE=24000
 let {w:W=1080,h:H=1920}=window.STAGE||{}
 // Tall is for Shorts and Reels, wide is for normal YouTube videos.
 export const shape=wide=>{if(window.STAGE)return;[W,H]=wide?[1920,1080]:[1080,1920]}
