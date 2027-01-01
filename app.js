@@ -42,7 +42,7 @@ var rt,mine,studio,whoBox,builder,home;let st;let langs;const typed=()=>{changed
 // The last choice counts: "No music" takes away a music file that was picked before.
 $('tune').addEventListener('input',()=>{if($('tune').value==='none')$('music').value=''})
 $('shape').addEventListener('change',()=>{frame_();hit($('shape').value==='wide'?'shape-wide':'shape-tall','Chose the video shape')})
-for(const k of ['shape','title','series','part','tune','teller','lang','story','caps'])$(k).addEventListener('input',typed)
+for(const k of ['len','shape','title','series','part','tune','teller','lang','story','caps'])$(k).addEventListener('input',typed)
 addEventListener('pagehide',()=>store.set('draft',full()))
 STARTERS.forEach(([n],i)=>$('starter').add(new Option(n,i)));$('starter').add(new Option('Empty page','x'))
 $('starter').selectedIndex=store.get('draft')?-1:0
@@ -97,7 +97,7 @@ for(const k of ['ask','askfight','askown','askpets','look'])$(k)?.addEventListen
 // Somebody who cannot wait for the voice still gets a video, with captions and music.
 let quiet=false,skip=false,waiting;$('skip').onclick=()=>{if(busy){skip=true;$('skipbox').hidden=true;say('Going on without the voice…')}else{quiet=true;hit('without-voice','Made it without the voice');$('go').onclick().finally(()=>quiet=false)}}
 let step='',told=0;addEventListener('pagehide',()=>{if(busy&&step)hit('left-while-'+step,'Left the page: '+step)})
-const NAME=document.title,tab=t=>document.title=t?t+' | SpiritReels':NAME
+const NAME=document.title,tab=t=>document.title=t?t+' | Hana':NAME
 $('go').onclick=async()=>{if(!$('story').value.trim())return say('Write a story first.',true);if(!able){hit('cannot-make-'+('VideoEncoder' in window?'no-video-type':'no-encoder'),'This browser cannot save videos');return say(whyNot(),true)}if(!room()){limits();return say($('left').textContent,true)}if(mine.recording())return say('Finish your recording first.',true);try{const r=readStory(full());direct(r.lines,r.chars)}catch(e){return say(e.message,true)}
   if(!await gate())return say('Give a star rating to make your next video.');const voice=await mine.take();lock(true,'video');$('early').textContent='';if(!voice.full&&!quiet)warm($('lang').value,full());await askSubscribe();hit('make-video','Pressed Make my video');bar(0);$('done').hidden=true;const t0=performance.now();let p0=0,wake=null,live=null,v0=null;$('skipbox').hidden=true
   const next=s=>{if(step!==s){step=s;if(busy)tabbed.set('busy','video-'+s);hit('step-'+s,'Reached: '+s)}},seen=n_=>{const c=n_;if(!live){live=document.createElement('canvas');{const w=n_.width>n_.height;live.width=w?480:270;live.height=w?270:480}show(live);$('stage').scrollIntoView({block:'nearest',behavior:'smooth'})}live.getContext('2d').drawImage(c,0,0,live.width,live.height)}
