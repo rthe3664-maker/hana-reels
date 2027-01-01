@@ -86,7 +86,7 @@ function act(s){if(has(s,'ran','run','running','followed','chase'))return 'run';
 function effects(s){const f=[];const n=s.match(/\b(\d{1,5})\b/);if(has(s,'number','level','wrist'))f.push('number:'+(n?n[1]:'0'));if(has(s,'rain','raining'))f.push('rain');if(has(s,'bell rang','bell rings','bell'))f.push('bell');if(has(s,'monster'))f.push('monster');if(has(s,'exploded','punch'))f.push('flash');if(has(s,'dog'))f.push('dog');if(has(s,'broom','sweeps?'))f.push('broom');if(has(s,'everybody','everyone','whole street','whole town','crowd'))f.push('crowd');if(has(s,'red'))f.push('redlight');if(has(s,'door'))f.push('door');if(has(s,'switch'))f.push('switch');return f}
 // a letter or a number, in any language
 const WORD=/[\p{L}\p{N}]/u
-const CAMS=['push','wide','close','low','orbit','side']
+const CAMS=['wide','close','low','push','closeside','orbit']
 export function direct(lines,chars=[]){
   const own=chars.map(c=>c.name),CAST=[...BUILT,...own],english=(lines.lang||langOf('',lines.join(' ')))==='en'// places, moves and things are only guessed from English words
   const st={place:'street',time:'dusk'},out=[];let c=0
