@@ -1,4 +1,4 @@
-# SpiritReels
+# Hana by Joker
 
 **Write a story. Get an animated Short.**
 
@@ -6,7 +6,7 @@ Type a script, press one button, and SpiritReels makes a vertical 1080 × 1920 v
 
 ![A scene from a video made with SpiritReels](media/sample.jpg)
 
-**[Open the website](https://spiritreels.app/)**
+**[Open the website](https://rthe3664-maker.github.io/hana-reels/)**
 
 ## Put your own copy online (free)
 
