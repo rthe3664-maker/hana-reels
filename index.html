@@ -42,7 +42,7 @@
 <ol id="mylines" class="mylines"></ol>
 <details class="music"><summary>Add a voice file instead</summary><p class="small">Use one recording of the whole story, with a short pause after every line. Only use your own voice, or a voice you are allowed to use.</p><div class="row"><label class="grow">What is in the file<select id="mywhat"><option value="all">Every line</option><option value="told">Only the storyteller, no lines in quotes</option></select></label><label class="grow">Voice file<input id="myfile" type="file" accept="audio/*,video/mp4"></label></div></details>
 <button class="linkish" id="mydel" type="button" hidden>Delete my recordings</button></div>
-<label class="ccheck capcheck"><input type="checkbox" id="talk" checked autocomplete="off">Mouth talking (lip movement)</label><label class="ccheck capcheck"><input type="checkbox" id="caps" checked autocomplete="off">Show captions in the video</label></div>
+<label class="ccheck capcheck"><input type="checkbox" id="talk" autocomplete="off">Mouth talking (lip movement)</label><label class="ccheck capcheck"><input type="checkbox" id="caps" checked autocomplete="off">Show captions in the video</label></div>
 <details class="music more" id="more"><summary>More choices: series name, your own music</summary><div class="grid"><label>Series name (optional)<input id="series" maxlength="40" autocomplete="off"></label><label>Part<input id="part" type="number" min="1" max="999" inputmode="numeric"></label></div>
 <details class="music"><summary>Use my own music</summary><p class="small">This replaces the built-in music. Only add music you have the right to use.</p><input id="music" type="file" accept="audio/*" aria-label="Music file"></details></details>
 </div>
