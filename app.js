@@ -57,7 +57,7 @@ $('story').addEventListener('input',e=>{store.set('mine',true);whole(/paste|drop
 let gone=null;const shown=()=>{store.set('draft',full());mine?.refresh();builder?.refresh();$('cundo').hidden=true}
 $('clear').onclick=()=>{if(!$('story').value.trim()&&!$('title').value.trim())return $('clearsay').textContent='The story box is already empty.';gone={text:full(),mine:store.get('mine')};extra={};for(const k of ['title','series','part','story'])$(k).value='';$('starter').selectedIndex=-1;store.set('mine',false);$('unclear').hidden=false;$('clearsay').textContent='The story is cleared.';$('saved').textContent='';changed();shown();hit('cleared','Cleared the story')}
 $('unclear').onclick=()=>{if(!gone)return;const now=$('story').value.trim()?{text:full(),mine:store.get('mine')}:null;setText(gone.text);store.set('mine',gone.mine);gone=now;$('unclear').hidden=!now;$('clearsay').textContent='Your story is back.';shown()}
-setText(store.get('draft')||FIRST)
+setText(store.get('draft')||FIRST);$('talk').checked=false
 // A link like /?story=51#make opens that starter story. A story that somebody wrote is only replaced after a yes.
 {const u=new URL(location),q=u.searchParams.get('story'),i=q?STARTERS.findIndex(x=>x[1]?.startsWith(q+' ')):-1;if(q){u.searchParams.delete('story');history.replaceState(null,'',u)}if(i>=0){$('starter').value=i;$('starter').onchange({target:$('starter')})}}
 mine=setupRecorder({text:full,chosen:()=>$('teller').value==='mine',changed(){store.set('effect',$('myeffect').value)}});$('myeffect').value=store.get('effect')||'none';if(!$('myeffect').value)$('myeffect').value='none';$('teller').addEventListener('change',()=>{mine.refresh();if($('teller').value==='mine')$('mybox').scrollIntoView({block:'center',behavior:'smooth'})})
