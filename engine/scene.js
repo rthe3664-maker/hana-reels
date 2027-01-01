@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {face,LOOK,man,extra,oldie,pose,settle,toss,setImages} from './people.js?v=5'
-import {town,rnd,LAMP,NEON,WIN,TOWER} from './town.js'
+import {face,LOOK,man,extra,oldie,pose,settle,toss,setImages} from './people.js?v=6'
+import {town,rnd,LAMP,NEON,WIN,TOWER} from './town.js?v=2'
 import * as A from './aura.js'
 import {events,rate} from './beats.js'
 import {ITEMS,build} from './items.js'
@@ -28,7 +28,7 @@ const storm=()=>painted([[0,'#12161f'],[.3,'#2c3542'],[.5,'#6a7a84'],[.52,'#2c32
 const pm=new T.PMREMGenerator(R),skies=new Map(),SKY={day:()=>IM.sky_day,dusk:()=>IM.sky_dusk,night,blood,dream,storm}
 // A sky is made when a story needs it. Phones keep the last two.
 function sky(k){if(!SKY[k])k='dusk';let q=skies.get(k);if(q){skies.delete(k);skies.set(k,q);return q}const t=new T.Texture(SKY[k]());t.colorSpace=T.SRGBColorSpace;t.mapping=T.EquirectangularReflectionMapping;t.needsUpdate=true;const r=pm.fromEquirectangular(t);q={t,r,e:r.texture};skies.set(k,q);if(LIGHT&&skies.size>2){const [o,x]=skies.entries().next().value;skies.delete(o);x.t.dispose();x.r.dispose()}return q}
-const hemi=new T.HemisphereLight(),sun=new T.DirectionalLight(),fill=new T.PointLight(0xffffff,0,60,1.2),warm=new T.PointLight(0xffc070,0,60,1.3);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.18;sun.shadow.bias=-0.0004;R.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(LIGHT?1024:2048,LIGHT?1024:2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:120});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;S.add(hemi,sun,sun.target,fill,warm)
+const hemi=new T.HemisphereLight(),sun=new T.DirectionalLight(),fill=new T.PointLight(0xffffff,0,60,1.2),warm=new T.PointLight(0xffc070,0,60,1.3);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.3;sun.shadow.bias=-0.0004;R.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(LIGHT?1024:2048,LIGHT?1024:2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:120});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;S.add(hemi,sun,sun.target,fill,warm)
 const moon=A.eye();S.add(moon);const rimR=new T.PointLight(0xff2233,18,42,1.6);rimR.position.set(-7,5,-6);S.add(rimR);const rimB=new T.PointLight(0x2266ff,18,42,1.6);rimB.position.set(7,5,-6);S.add(rimB);const sparkGeo=new T.BufferGeometry(),sparkPos=new Float32Array(900*3);for(let i=0;i<900;i++){sparkPos[i*3]=(Math.sin(i*12.9)*14);sparkPos[i*3+1]=Math.abs(Math.sin(i*7.3))*9;sparkPos[i*3+2]=-Math.abs(Math.cos(i*5.1))*18}sparkGeo.setAttribute('position',new T.BufferAttribute(sparkPos,3));const sparks=new T.Points(sparkGeo,new T.PointsMaterial({color:0xffcc66,size:.14,transparent:true,opacity:.85,depthWrite:false}));S.add(sparks);const auraRing=new T.Mesh(new T.RingGeometry(2.2,3.1,64),new T.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:.55,side:T.DoubleSide,depthWrite:false}));auraRing.rotation.x=-Math.PI/2;auraRing.position.y=.06;S.add(auraRing);const auraPillar=new T.Mesh(new T.CylinderGeometry(1.5,2.3,11,32,1,true),new T.MeshBasicMaterial({color:0xff4466,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));auraPillar.position.y=5.5;S.add(auraPillar)
 const TIME={day:{h:[0xdff0ff,0x9a8f80,1.25],s:[0xfff3dc,3.1],p:[16,34,20],env:.85,rot:2.2,fog:[0xbfdcf5,70,230]},dusk:{h:[0xffe2cc,0xa08aa8,1.75],s:[0xffb878,3.4],p:[-16,20,24],env:1.5,rot:window.DR??2.39,fog:[0xe0a890,55,210]},night:{h:[0x8fa8ff,0x2a2f58,1.05],s:[0xa8bcff,1.25],p:[16,32,16],env:1.1,rot:0,fog:[0x263a70,45,190]},blood:{h:[0xffa8a0,0x5a2030,1.15],s:[0xff8a80,1.8],p:[-14,26,18],env:1.25,rot:0,fog:[0x6a1420,40,180]},dream:{h:[0xffd8f4,0x8a60b8,1.55],s:[0xffc0e0,2.3],p:[-14,26,20],env:1.2,rot:0,fog:[0xc890d8,50,210]},storm:{h:[0xb8c8d8,0x4a525c,1.15],s:[0xc8dcf0,1.15],p:[12,30,16],env:1,rot:0,fog:[0x54606c,34,150]}}
 // ---------- people and props
@@ -127,8 +127,8 @@ for(const k in nums)nums[k].visible=false
  rain.visible='rain' in fx;if(rain.visible){for(let r=0;r<650;r++){mx.makeTranslation((rnd(r)-.5)*30,18-((t*26+rnd(r+500)*20)%20),(rnd(r+900)-.6)*30);rain.setMatrixAt(r,mx)}rain.instanceMatrix.needsUpdate=true}
  // camera: a wide "player" view by default, close only for lines and reactions
  const e=ease(u),hy=4.65*lead.L.s+(lead.move?.by||0)*lead.L.s,lx=lead.g.position.x,d=Math.max([1,1,1.32,1.85][n]||2.05,s.at&&!vs?1.42:1);let p,l,fv=56
- switch(s.cam){case'wide':p=[4.6-e*2.2,8.2-e*.6,(15.5-e*2)*Math.max(1,d*.85)];l=[0,3.2,-3];break
-  case'close':fv=42;p=[lx+1.1,hy+.25,6.6-e*.7];l=[lx,hy-.55,0];break;case'closeside':fv=42;p=[lx-2.4+e*.4,hy+.35,6.3-e*.5];l=[lx,hy-.55,0];break
+ switch(s.cam){case'wide':p=[4.6-e*2.2,6.6-e*.5,(16.5-e*2.2)*Math.max(1,d*.85)];l=[0,3.7,-3];break
+  case'close':fv=38;p=[lx+.9,hy-.05,5.9-e*.6];l=[lx,hy-.35,0];break;case'closeside':fv=42;p=[lx-2.4+e*.4,hy+.35,6.3-e*.5];l=[lx,hy-.55,0];break
   case'low':p=[-3.2+e*1.2,1.3,8.8*d];l=[0,4,-1];break;case'orbit':{const a=-.75+e*.95;p=[Math.sin(a)*11*d,6.4,Math.cos(a)*11*d];l=[0,3,-.6];break}
   case'side':p=[6.4-e*1.2,5,8.2*d];l=[0,3,-.8];break;case'bell':p=[4,5.5,3-e*2.5];l=[0,11,-16];break;case'wall':p=[1.8-e*1.2,6.2,4.5-e*4];l=[0,5.3,-9.6];break
   case'sky':fv=40-e*8;p=[0,s.place==='plaza'?25:5,14];l=[0,s.place==='plaza'?58:50,-110];break
@@ -141,7 +141,7 @@ for(const k in nums)nums[k].visible=false
   case'fly':{const c=ease(u);fv=70;p=[0,3+Math.sin(c*3.14)*6,40-c*29];l=[0,4,-4];break}
   case'eyes':{const f=lead.g.rotation.y,cx=lead.g.position.x,cz=lead.g.position.z,D=(WIDE?3.5:5.4)*lead.L.s-e*.25;fv=30;p=[cx+Math.sin(f+.28)*D,hy-.05,cz+Math.cos(f+.28)*D];l=[cx,hy-.12,cz];break}
   case'fist':break
-  case'top':p=[0,17,12-e*2];l=[0,1,-2];break;default:p=[1.9-e*1.3,5.9-e*.4,(11.2-e*2.6)*d];l=[0,3.35,-.5]}
+  case'top':p=[0,17,12-e*2];l=[0,1,-2];break;default:p=[1.7-e*1.1,3.3-e*.3,(12.4-e*2.8)*d];l=[0,3.7,-.5]}
  if('crowd' in fx&&['push','side'].includes(s.cam)){p[1]+=2;p[2]+=2}
  if('monster' in fx&&!s.cam.startsWith('close')){fv=62;p=[3.4-e,2.1,13.5*Math.max(1,d*.85)];l=[0,6.2,-6]}
  if(tall&&!['sky','behind','fly'].includes(s.cam)){p[2]*=1.24;p[1]+=.4;l[1]+=2.7}
