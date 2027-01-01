@@ -7,7 +7,7 @@ import {CASTS} from './lang.js'
 import {resample as faster,tight,SOUND} from './sound.js'
 import {Muxer,ArrayBufferTarget} from './vendor/mp4-muxer.mjs'
 export {readStory,direct}
-export const FPS=24,RATE=24000
+export const FPS=60,RATE=24000
 let {w:W=1080,h:H=1920}=window.STAGE||{}
 // Tall is for Shorts and Reels, wide is for normal YouTube videos.
 export const shape=wide=>{if(window.STAGE)return;[W,H]=wide?[1920,1080]:[1080,1920]}
@@ -52,7 +52,7 @@ let scene,failed=0;export function openScene(){if(PHONE&&!scene)dispatchEvent(ne
 // Gives every shot its start and end time. With no voices yet, times are estimated from the text.
 // The line "captions: off" gives a video without words on the picture.
 export function time(shots,meta,len,when){const bare=/^(off|no|none)$/i.test(meta?.captions||'');let t=.05;shots.forEach((s,i)=>{const d=s.text?len?.(i)??Math.max(.8,s.text.length/16):s.hold-.09;s.t0=i?t:0;s.t1=t+d+.09;s.caps=[];if(s.text){const ws=words(s.text),tot=ws.reduce((a,w)=>a+w.length+2,0);let c=t;s.caps=ws.map(x=>{const a=c;c+=d*(x.length+2)/tot;return {x,a,b:c}});const o=when?.(i,ws);if(o)s.caps.forEach((x,j)=>{x.a=t+d*o[j];x.b=t+d*(o[j+1]??1)});s.caps.at(-1).b=s.t1;if(bare)s.caps=[]}t=s.t1})
-  if(meta)shots[0].meta={series:'',part:'',last:meta.last};shots.at(-1).t1=t+=meta?.series?1.7:.7;return t}
+  if(meta)shots[0].meta={series:'',part:'',last:'Which story do you want next? Tell me in the comments!'};shots.at(-1).t1=t+=meta?.series?1.7:.7;return t}
 // One 3D scene draws everything, so the pictures wait for each other.
 let queue=Promise.resolve();const turn=f=>{const p=queue.then(f);queue=p.catch(()=>{});return p}
 const small_=(c,w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,w,h);return o}
