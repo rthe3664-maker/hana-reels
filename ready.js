@@ -31,4 +31,4 @@ export const READY=[
 export const ALL=READY.flatMap(([,l])=>l);
 export const nameOf=s=>s.split(' ')[0];
 export const ROWS=8;
-export const picOf=s=>{const i=ALL.indexOf(s),c=i%ROWS,r=(i/ROWS)|0;return `background-position:${c/(ROWS-1)*100}% ${r/(ROWS-1)*100}%`};
+export const picOf=i=>`${i%ROWS/(ROWS-1)*100}% ${((i/ROWS)|0)/(ROWS-1)*100}%`;
