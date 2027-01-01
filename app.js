@@ -1,7 +1,7 @@
 import {VIDEOS,HOURS,SOURCE} from './config.js'
 import {hit,used as usedOnce,gate,ask as review,askSubscribe} from './review.js'
 import {setupRecorder} from './record.js'
-import * as maker from './maker.js?v=4'
+import * as maker from './maker.js?v=5'
 import {LANGS,EXAMPLES} from './lang.js'
 const {make,previews,canMake,warm=()=>{},early,setLight=()=>{},VOICE_MB=63,voiceMB=()=>VOICE_MB,closeVoices=()=>{},PHONE,isWide=()=>false,longest=()=>180,readStory,direct,time,Stopped,whyNot=()=>'This browser cannot save videos. Open this page in Chrome.'}=maker
 import {setupStudio,MOVES,moveName} from './studio.js?v=3'
