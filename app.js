@@ -4,9 +4,9 @@ import {setupRecorder} from './record.js'
 import * as maker from './maker.js'
 import {LANGS,EXAMPLES} from './lang.js'
 const {make,previews,canMake,warm=()=>{},early,setLight=()=>{},VOICE_MB=63,voiceMB=()=>VOICE_MB,closeVoices=()=>{},PHONE,isWide=()=>false,longest=()=>180,readStory,direct,time,Stopped,whyNot=()=>'This browser cannot save videos. Open this page in Chrome.'}=maker
-import {setupStudio,MOVES,moveName} from './studio.js'
+import {setupStudio,MOVES,moveName} from './studio.js?v=3'
 import {setupBuilder} from './builder.js'
-import {READY} from './ready.js'
+import {READY} from './ready.js?v=3'
 import {COLOR_NAMES,SKINS,STYLES,WEARS,HATS,SIZES,VOICE_NAMES,EXTRAS,BADGES} from './engine/custom.js'
 import {setupHome} from './home.js';import {PLACES,placeSpot,TIMES,ACTIONS,CAMERAS,CAST,COLORS,SPOTS,LOOKS,BACKS,TONES} from './engine/director.js';import {ITEM_NAMES} from './engine/items.js'
 const $=id=>document.getElementById(id),store={get(k){try{return JSON.parse(localStorage.getItem('spiritreel.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('spiritreel.'+k,JSON.stringify(v))}catch{}}}
