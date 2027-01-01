@@ -9,7 +9,7 @@ export const READY=[
  'umbra skin=grey hair=black tips=purple style=flame eyes=purple wear=royal top=black legs=black accent=purple extra=orbs,cape,shine voice=ghost',
  'verda skin=dark hair=green tips=yellow style=bob eyes=green wear=divine top=green legs=green accent=yellow hat=laurel extra=lashes,ribbon,thirdeye voice=goddess',
  'ignis skin=tan hair=red tips=yellow style=mohawk eyes=red wear=battle top=red legs=black accent=orange extra=sunring,shoulders,scar,shine voice=tough']],
-]],['Anime heroes and villains',[
+['Anime heroes and villains',[
  'shin skin=light hair=black tips=red style=messy eyes=red wear=ninja top=black legs=black accent=red extra=scarf,chain,blush voice=boy',
  'aria skin=peach hair=blond style=long eyes=blue wear=armor top=grey legs=navy accent=yellow extra=lashes,blush,ribbon,chain voice=woman',
  'vex skin=grey hair=purple tips=black style=spiky eyes=red wear=royal top=purple legs=black accent=yellow extra=smirk,scar,chain,cape voice=villain',
@@ -25,7 +25,7 @@ export const READY=[
  'ada skin=dark hair=grey style=bun eyes=brown wear=blouse top=purple legs=black extra=glasses,lashes voice=grandma',
  'cole skin=dark hair=black style=short eyes=brown wear=police top=blue legs=navy hat=police voice=man',
  'basil skin=peach hair=brown style=short eyes=green wear=plain top=white legs=grey hat=chef extra=smirk size=big voice=man']],
-]],['Old kingdom',[
+['Old kingdom',[
  'aldric skin=peach hair=grey style=long eyes=blue wear=royal top=red legs=brown shoes=brown accent=yellow hat=regal extra=beard,cape,fur size=big voice=old',
  'maren skin=light hair=brown style=bun eyes=green wear=gown top=purple legs=white accent=yellow hat=regal extra=lashes,fur voice=grandma',
  'elara skin=light hair=blond style=flow eyes=blue wear=gown top=pink legs=white accent=yellow hat=tiara extra=lashes,blush voice=girl',
