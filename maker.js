@@ -13,7 +13,7 @@ let {w:W=1080,h:H=1920}=window.STAGE||{}
 export const shape=wide=>{if(window.STAGE)return;[W,H]=wide?[1920,1080]:[1080,1920]}
 export const isWide=meta=>/^(wide|16:9|landscape|long|horizontal)$/i.test(meta?.shape||'')
 // The longest story, in seconds. A phone keeps the whole video in its memory, so it stops earlier.
-export const longest=()=>PHONE||window.LIGHT?180:300
+export const longest=()=>Math.min(120,+document.getElementById('len')?.value||90)
 export class Stopped extends Error{}
 // Phones have little memory, so they load one big thing at a time and draw smaller.
 export const PHONE=navigator.userAgentData?.mobile??/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
