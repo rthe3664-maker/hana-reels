@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {face,LOOK,man,extra,oldie,pose,settle,toss,setImages} from './people.js?v=4'
+import {face,LOOK,man,extra,oldie,pose,settle,toss,setImages} from './people.js?v=5'
 import {town,rnd,LAMP,NEON,WIN,TOWER} from './town.js'
 import * as A from './aura.js'
 import {events,rate} from './beats.js'
