@@ -53,7 +53,7 @@ const has=(s,...w)=>w.some(x=>new RegExp('\\b('+x+')\\b','i').test(s))
 function tags(l){const o={};const m=l.match(/^\[([^\]]*)\]\s*/);if(m)for(const p of m[1].split(/\s+/)){const i=p.indexOf('=');if(i>0)o[p.slice(0,i).toLowerCase()]=p.slice(i+1).toLowerCase()}return [o,m?l.slice(m[0].length):l]}
 function guess(s,st){
   const was=st.place
-  if(has(s,'street','house','houses','outside','road','rain'))st.place='street'
+  if(has(s,'street','house','houses','outside','road','rain'))st.place='street';if(has(s,'town','village','timber','cottages')){st.place='village';if(!has(s,'morning','noon','midnight'))st.time='dusk'}
   if(has(s,'bell','mayor','whole town','square'))st.place='plaza'
   if(has(s,'gate','guard','king','army','bridge'))st.place='gate'
   if(has(s,'school','teacher','class','desk'))st.place='school'
@@ -86,7 +86,7 @@ function act(s){if(has(s,'ran','run','running','followed','chase'))return 'run';
 function effects(s){const f=[];const n=s.match(/\b(\d{1,5})\b/);if(has(s,'number','level','wrist'))f.push('number:'+(n?n[1]:'0'));if(has(s,'rain','raining'))f.push('rain');if(has(s,'bell rang','bell rings','bell'))f.push('bell');if(has(s,'monster'))f.push('monster');if(has(s,'exploded','punch'))f.push('flash');if(has(s,'dog'))f.push('dog');if(has(s,'broom','sweeps?'))f.push('broom');if(has(s,'everybody','everyone','whole street','whole town','crowd'))f.push('crowd');if(has(s,'red'))f.push('redlight');if(has(s,'door'))f.push('door');if(has(s,'switch'))f.push('switch');return f}
 // a letter or a number, in any language
 const WORD=/[\p{L}\p{N}]/u
-const CAMS=['wide','close','low','push','closeside','orbit']
+const CAMS=['wide','close','low','push','orbit','side','top'];export const STORY_BEATS=['town','rule','character','twist','ending-question'];export function storyShape(lines){const n=lines.length;return lines.map((l,i)=>{const s=String(l).toLowerCase();if(i===n-1&&s.includes('?'))return 'ending-question';if(/\b(town|village)\b/.test(s))return 'town';if(/\b(rule|never|always|must|forbidden|law)\b/.test(s))return 'rule';if(/\b(but|suddenly|secret|actually|twist)\b/.test(s))return 'twist';return i===0?'town':i===n-1?'ending-question':'character'})}
 export function direct(lines,chars=[]){
   const own=chars.map(c=>c.name),CAST=[...BUILT,...own],english=(lines.lang||langOf('',lines.join(' ')))==='en'// places, moves and things are only guessed from English words
   const st={place:'street',time:'dusk'},out=[];let c=0
@@ -99,7 +99,7 @@ export function direct(lines,chars=[]){
     const row=Math.max(1,who.length),each=(k,list,n)=>{const v=t[k]?t[k].split(','):[];for(const x of v)if(!list.includes(x))throw Error(`Line ${li+1+chars.length}: unknown ${n} "${x}". Use ${list.join(', ')}.`);return v}
     if(who.length>PEOPLE)throw Error(`Line ${li+1+chars.length}: a scene can have ${PEOPLE} people.`)
     const at=each('at',['auto',...Object.keys(SPOTS)],'position').slice(0,row),look=each('look',['auto',...Object.keys(LOOKS)],'direction').slice(0,row),[bn]=each('back',BACKS,'background people'),[bd]=each('backdo',ACTIONS,'action'),[bm]=each('backmood',MOODS,'feeling'),[tone]=each('tone',TONES,'way of speaking')
-    const more={li,...(at.length?{at}:{}),...(look.length?{look}:{}),...(bn||bd||bm?{back:{n:bn||'few',act:bd||'idle',mood:bm||''}}:{})},ml=(t.mood||'').split(',')
+    const more={li,beat:storyShape(lines)[li]||'character',...(at.length?{at}:{}),...(look.length?{look}:{}),...(bn||bd||bm?{back:{n:bn||'few',act:bd||'idle',mood:bm||''}}:{})},ml=(t.mood||'').split(',')
     for(const f of (t.fx||'').split(','))if(f&&f!=='none'&&!FX.includes(f.split(':')[0]))throw Error(`Line ${li+1+chars.length}: unknown effect "${f}". Use ${FX.join(', ')}.`)
     for(const f of (t.fx||'').split(','))if(/^(spirit|aura|hands|shield)/.test(f)){const [,c,w]=f.match(/^\w+:(\w+)@(\w+)$/)||[];if(!COLORS.includes(c)||!CAST.includes(w))throw Error(`Line ${li+1+chars.length}: write "${f.split(':')[0]}" as ${f.split(':')[0]}:blue@leo. Colours: ${COLORS.join(', ')}.`)}
     const seen=!english?{items:[],rest:''}:t.item?{rest:findItems(l).rest}:findItems(l);let items=[];if(t.item)try{items=readItems(t.item,CAST)}catch(e){throw Error(`Line ${li+1+chars.length}: ${e.message}`)}
