@@ -9,10 +9,10 @@ export const READY=[
  'umbra skin=grey hair=black tips=purple style=flame eyes=purple wear=royal top=black legs=black accent=purple extra=orbs,cape,shine voice=ghost',
  'verda skin=dark hair=green tips=yellow style=bob eyes=green wear=divine top=green legs=green accent=yellow hat=laurel extra=lashes,ribbon,thirdeye voice=goddess',
  'ignis skin=tan hair=red tips=yellow style=mohawk eyes=red wear=battle top=red legs=black accent=orange extra=sunring,shoulders,scar,shine voice=tough']],
-['Heroes and villains',[
- 'shin skin=light hair=black tips=red style=messy eyes=red wear=ninja top=black legs=black accent=red extra=scarf,mask voice=boy',
- 'aria skin=peach hair=blond style=long eyes=blue wear=armor top=grey legs=navy accent=yellow extra=lashes,cape voice=woman',
- 'vex skin=grey hair=purple tips=black style=spiky eyes=red wear=royal top=purple legs=black accent=yellow extra=smirk,scar voice=villain',
+['Anime heroes and villains',[
+ 'shin skin=light hair=black tips=red style=messy eyes=red wear=ninja top=black legs=black accent=red extra=scarf,chain,blush voice=boy',
+ 'aria skin=peach hair=blond style=long eyes=blue wear=armor top=grey legs=navy accent=yellow extra=lashes,blush,ribbon,chain voice=woman',
+ 'vex skin=grey hair=purple tips=black style=spiky eyes=red wear=royal top=purple legs=black accent=yellow extra=smirk,scar,chain,cape voice=villain',
  'orin skin=tan hair=brown style=short eyes=brown wear=armor top=yellow legs=brown accent=red hat=helmet extra=beard size=big voice=man',
  'bolt skin=grey style=none eyes=cyan wear=armor top=cyan legs=grey shoes=black accent=cyan extra=antennas,shine voice=robot',
  'rot skin=green hair=black style=messy eyes=yellow wear=plaid top=brown legs=grey extra=scar voice=monster']],
