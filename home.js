@@ -1,5 +1,5 @@
 // The front of the page: the characters, the places and the example. A tap changes the story text in the same way as writing it.
-import {readStory,direct,PLACES,CAST} from './engine/director.js'
+import {readStory,direct,PLACES,CAST} from './engine/director.js?v=8'
 import {ALL,nameOf,picOf} from './ready.js'
 import {MOST} from './engine/custom.js'
 const $=id=>document.getElementById(id),cap=t=>t[0].toUpperCase()+t.slice(1)
@@ -16,8 +16,7 @@ export function star(text,name){const L=text.split('\n'),now=playing(text),old=L
   if(rest.filter(l=>OWN.test(l)).length>=MOST)throw Error(`A story can have ${MOST} extra people. Take one “character:” line out of the story first.`)
   return {text:[`character: ${ALL.find(l=>nameOf(l)===name)} as=${part}`,...rest].join('\n'),part}}
 // the same place in every line
-export const move=(text,place)=>text.split('\n').map(l=>{if(!l.trim()||OWN.test(l))return l;const m=l.match(/^(\s*\[)([^\]]*)(\].*)$/);if(!m)return `[place=${place}] ${l}`;const p=m[2].split(/\s+/).filter(x=>x&&!/^place=/i.test(x));return m[1]+[`place=${place}`,...p].join(' ')+m[3]}).join('\n')
-export const onePlace=text=>{const s=text.split('\n').filter(l=>l.trim()&&!OWN.test(l)).map(l=>l.match(/^\s*\[[^\]]*\bplace=(\w+)/i)?.[1]);return s.length&&s.every(x=>x&&x===s[0])?s[0]:''}
+export const move=(text,place)=>{const NL=String.fromCharCode(10);let first=true;return text.split(NL).map(l=>{if(!l.trim()||OWN.test(l))return l;const m=l.match(/^(\s*)\[([^\]]*)\]\s*(.*)$/);const body=m?m[3]:l,tags=m?m[2].split(/\s+/).filter(x=>x&&!/^place=/i.test(x)):[];if(first){first=false;tags.unshift('place='+place)}return (tags.length?'['+tags.join(' ')+'] ':'')+body}).join(NL)};export const onePlace=text=>{const s=text.split('\n').filter(l=>l.trim()&&!OWN.test(l)).map(l=>l.match(/^\s*\[[^\]]*\bplace=(\w+)/i)?.[1]);return s.length&&s.every(x=>x&&x===s[0])?s[0]:''}
 
 export function setupHome({story,changed,busy,hit}){
   const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e},faces=[],places=[]
@@ -30,7 +29,7 @@ export function setupHome({story,changed,busy,hit}){
   function pickStar(n){if(busy())return say('picknote','Wait until the video is ready, or press Stop first.');if(!story.value.trim()){return say('picknote','The story is empty. Choose a story in step 1 first.')}
     try{const r=star(story.value,n);put('picknote',r.text,r.out?`${cap(n)} is out. ${cap(r.part)} plays again.`:`${cap(n)} has the main part now, instead of ${cap(r.part)}.`);if(!r.out)hit('front-character','Chose a character on the front')}catch(e){say('picknote',e.message)}}
   function pickPlace(p,far){if(far)go('placenote');if(busy())return say('placenote','Wait until the video is ready, or press Stop first.');if(!story.value.trim())return say('placenote','The story is empty. Choose a story in step 1 first.')
-    if(onePlace(story.value)===p)return say('placenote',`Your story is already there: ${PLACE_NAMES[p]}.`);put('placenote',move(story.value,p),`Every scene is here now: ${PLACE_NAMES[p]}.`);hit('front-place','Chose a place on the front')}
+    if(onePlace(story.value)===p)return say('placenote',`Your story is already there: ${PLACE_NAMES[p]}.`);put('placenote',move(story.value,p),`Story starts here, then scenes move as lines mention new places: ${PLACE_NAMES[p]}.`);hit('front-place','Chose a place on the front')}
   ALL.forEach((l,i)=>{const n=nameOf(l);const pic=el('i');pic.style.backgroundPosition=picOf(i);const b=el('button',{type:'button',className:'face',onclick:()=>pickStar(n)},pic,cap(n));faces.push([b,n]);$('pickfaces').append(b)})
   const order=[...TOP,...PLACES.filter(p=>!TOP.includes(p))];for(const p of order)for(const [box,far] of [['worldpics',true],['pickplaces',false]]){const b=el('button',{type:'button',className:'world',onclick:()=>pickPlace(p,far)},el('img',{loading:'lazy',decoding:'async',width:480,height:270,alt:'',src:`media/home/${p}.webp`}),el('span',{textContent:PLACE_NAMES[p]||cap(p)}));places.push([b,p]);$(box).append(b)}
   $('allworlds').onclick=()=>{$('worldpics').classList.add('all');$('allworlds').hidden=true}
