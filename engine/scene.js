@@ -4,7 +4,7 @@ import {town,rnd,LAMP,NEON,WIN,TOWER} from './town.js?v=3'
 import * as A from './aura.js'
 import {events,rate} from './beats.js'
 import {ITEMS,build} from './items.js?v=2'
-import {SPOTS,LOOKS} from './director.js?v=7'
+import {SPOTS,LOOKS} from './director.js?v=8'
 import {pictures} from './pictures.js'
 // First, so that nothing else has started yet when the connection is gone.
 const IM=await pictures()
