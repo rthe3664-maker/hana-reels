@@ -3,8 +3,8 @@ import {face,LOOK,man,extra,oldie,pose,settle,toss,setImages} from './people.js?
 import {town,rnd,LAMP,NEON,WIN,TOWER} from './town.js?v=3'
 import * as A from './aura.js'
 import {events,rate} from './beats.js'
-import {ITEMS,build} from './items.js'
-import {SPOTS,LOOKS} from './director.js?v=4'
+import {ITEMS,build} from './items.js?v=2'
+import {SPOTS,LOOKS} from './director.js?v=7'
 import {pictures} from './pictures.js'
 // First, so that nothing else has started yet when the connection is gone.
 const IM=await pictures()
@@ -93,7 +93,7 @@ function setup(s,i,t,u){const tl=t-s.t0,ev=events(s),acts=s.acts||[s.act],mvs=['
  const mo=cast.monster;if('monster' in fx){mo.g.visible=true;mo.g.position.set(0,0,-15+u*2.5);mo.g.rotation.y=0;pose(mo,'raise',t,'angry',0);mo.armL.rotation.x=-2.5+Math.sin(t*3)*.2;mo.neck.rotation.x=.22}
  const lead=cast[s.who[0]]||cast.leo,cl=s.cam.startsWith('close')||s.cam==='crash'||s.cam==='eyes'||s.cam==='fist'
  pack.forEach((q,j)=>{q.g.visible='hollows' in fx;if(!q.g.visible)return;const sd=j?1:-1;q.g.position.set(sd*5.2,0,-7-j*2+u*1.6);q.g.rotation.set(0,-sd*.3,0);pose(q,'shock',t*.6+j,'neutral',0,tl);q.neck.rotation.z=sd*.35+Math.sin(t*2+j)*.15;q.armL.rotation.set(-1.1+Math.sin(t*2.2+j)*.25,0,-.2);q.armR.rotation.set(-.8+Math.sin(t*1.8+j)*.25,0,.2)})
- const held=showItems(s,i,t,tl);{const pw=s.fx.some(f=>f.startsWith('aura:'))||s.act==='powerup';auraRing.visible=pw;sparks.visible=pw;if(pw){auraRing.position.set(lead.g.position.x,.06,lead.g.position.z);const sc=1+Math.sin(t*4)*.07;auraRing.scale.set(sc,sc,1)}}
+ const held=showItems(s,i,t,tl);{const pw=s.fx.some(f=>f.startsWith('aura:'))||s.act==='powerup';auraRing.visible=pw;sparks.visible=pw;if(s.who.length>1&&(s.act==='hug'||s.quote)){const a=cast[s.who[0]],b=cast[s.who[1]];if(a&&b){a.g.rotation.y=.55;b.g.rotation.y=-.55}}if(pw){auraRing.position.set(lead.g.position.x,.06,lead.g.position.z);const sc=1+Math.sin(t*4)*.07;auraRing.scale.set(sc,sc,1)}}
  // spirits stand behind their owners; auras burn around them
  for(const k in spirits)spirits[k].g.visible=false;fires.forEach(f=>f.visible=false);glowL.intensity=0;let nf=0,tall=0;const kn='kneeling' in fx?ease(Math.min(1,tl*1.3)):0;window.marks=[];window.beamEnd=null
  for(const f of s.fx){const m=f.match(/^(spirit|aura):(\w+)@(\w+)$/);if(!m)continue;const q=cast[m[3]],c=A.COLORS[m[2]];if(!q?.g.visible)continue;const g=q.g,y=g.rotation.y;glowL.color.set(c);glowL.position.set(g.position.x-2.5,g.position.y+5.5,g.position.z-2.6);glowL.intensity=s.time==='day'||s.time==='dusk'?55:80
@@ -159,7 +159,7 @@ for(const k in nums)nums[k].visible=false
  if(held&&['close','closeside'].includes(s.cam)){fv=47;p[2]+=1.7;l[0]+=held*(s.cam==='closeside'?.95:.7)*lead.L.s;l[1]+=.1}
  {const big=!cl&&!vs&&['push','low','side'].includes(s.cam)&&(s.items||[]).map(x=>ITEMS[x.k].at);if(big&&big.includes('back')){p[2]*=1.3;p[1]+=.8;l[1]-=.3}else if(big&&big.includes('ground')){p[2]*=1.24;p[1]+=.5;l[0]+=.5}}
  const sh=(('flash' in fx||'monster' in fx)?.2*Math.max(.1,1-(t-s.t0)*1.5):0)+shake,lim={room:9.3,school:9,basement:8.5,castle:8.6,chapel:7.6,balcony:9,rooftop:15,arena:17}[s.place]||40;p[0]=Math.max(-lim,Math.min(lim,p[0]))+Math.sin(t*1.1)*.06
- fv*=1.08-.13*Math.sin(Math.min(1,u)*Math.PI);p[0]+=Math.sin(t*.4)*.55;p[1]+=Math.sin(t*.28)*.25;p[2]+=Math.cos(t*.22)*.4;cam.fov=fv;cam.updateProjectionMatrix();cam.position.set(p[0]+Math.sin(t*61)*sh,p[1]+Math.cos(t*53)*sh,p[2]);cam.lookAt(...l);cam.rotateZ(s.cam==='tilt'?.16:s.cam==='crash'?-.05:0);if(s.view){const [vx,vy,vz]=s.view;cam.setViewOffset(W,H,(1-1/vz)*W/2-vx*W/vz,(1-1/vz)*H/2-vy*H/vz,W/vz,H/vz)}else if(cam.view)cam.clearViewOffset();cam.updateMatrixWorld();fill.position.set(p[0]-2,p[1]+1.5,p[2]-1);fill.color.set(red?0xffc0c0:s.time==='blood'?0xffd8d0:s.time==='night'?0xdfe6ff:0xfff4e8);fill.intensity=s.time==='blood'?85:late?(cl?20:34):s.time==='night'?(cl?42:65):s.place==='basement'?60:26
+ fv*=1.08-.13*Math.sin(Math.min(1,u)*Math.PI);p[0]+=Math.sin(t*.4)*.55;p[1]+=Math.sin(t*.28)*.25;p[2]+=Math.cos(t*.22)*.4;cam.fov=fv;cam.updateProjectionMatrix();if(s.act==='walk'||s.act==='run'){p[0]+=lead.g.position.x*.55;l[0]+=lead.g.position.x*.85}if(s.fx.includes('confetti')||s.fx.includes('crowdcheer')){p[1]+=1.2;p[2]+=6}cam.position.set(p[0]+Math.sin(t*61)*sh,p[1]+Math.cos(t*53)*sh,p[2]);cam.lookAt(...l);cam.rotateZ(s.cam==='tilt'?.16:s.cam==='crash'?-.05:0);if(s.view){const [vx,vy,vz]=s.view;cam.setViewOffset(W,H,(1-1/vz)*W/2-vx*W/vz,(1-1/vz)*H/2-vy*H/vz,W/vz,H/vz)}else if(cam.view)cam.clearViewOffset();cam.updateMatrixWorld();fill.position.set(p[0]-2,p[1]+1.5,p[2]-1);fill.color.set(red?0xffc0c0:s.time==='blood'?0xffd8d0:s.time==='night'?0xdfe6ff:0xfff4e8);fill.intensity=s.time==='blood'?85:late?(cl?20:34):s.time==='night'?(cl?42:65):s.place==='basement'?60:26
  return {fx,ev,tl,acts,lead,vs}}
 // Some graphics chips hand over a black picture without an error. So the first picture of every shot, and one in every 12, is looked at.
 let who=[],eyed=-1,count=0,byhand=false,next=null;const eye=Object.assign(document.createElement('canvas'),{width:9,height:16}).getContext('2d',{willReadFrequently:true}),told=k=>dispatchEvent(new CustomEvent('black-picture',{detail:k}))
