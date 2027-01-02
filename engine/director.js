@@ -53,11 +53,11 @@ const has=(s,...w)=>w.some(x=>new RegExp('\\b('+x+')\\b','i').test(s))
 function tags(l){const o={};const m=l.match(/^\[([^\]]*)\]\s*/);if(m)for(const p of m[1].split(/\s+/)){const i=p.indexOf('=');if(i>0)o[p.slice(0,i).toLowerCase()]=p.slice(i+1).toLowerCase()}return [o,m?l.slice(m[0].length):l]}
 function guess(s,st){
   const was=st.place
-  if(has(s,'street','house','houses','outside','road','rain'))st.place='street';if(has(s,'town','village','timber','cottages')){st.place='village';if(!has(s,'morning','noon','midnight'))st.time='dusk'}
+  if(has(s,'street','lane','path','house','houses','windows','outside','road','rain','market','shop'))st.place='street';if(has(s,'town','village','timber','cottages')){st.place='village';if(!has(s,'morning','noon','midnight'))st.time='dusk'}
   if(has(s,'bell','mayor','whole town','square'))st.place='plaza'
   if(has(s,'gate','guard','king','army','bridge'))st.place='gate'
-  if(has(s,'school','teacher','class','desk'))st.place='school'
-  if(has(s,'breakfast','dinner','bed','kitchen','my room','sleep','window'))st.place='room'
+  if(has(s,'school','teacher','class','classroom','students','playground','desk'))st.place='school'
+  if(has(s,'breakfast','dinner','bed','kitchen','my room','sleep','bedroom','inside the house','indoors'))st.place='room'
   if(has(s,'under our floor','basement','underground','tunnel'))st.place='basement'
   if(has(s,'forest','woods'))st.place='forest'
   if(has(s,'beach','ocean'))st.place='beach'
@@ -66,7 +66,7 @@ function guess(s,st){
   if(has(s,'castle','throne'))st.place='castle'
   if(has(s,'palace'))st.place='palace'
   if(has(s,'village'))st.place='village'
-  if(has(s,'royal garden','rose garden','castle garden'))st.place='garden'
+  if(has(s,'garden','park','flowers','flower'))st.place='garden'
   if(has(s,'balcony'))st.place='balcony'
   if(has(s,'chapel','wedding day','at the altar'))st.place='chapel'
   if(has(s,'battlefield','war camp'))st.place='camp'
@@ -83,7 +83,7 @@ function people(s,own=[]){const w=own.filter(k=>has(s,k));for(const [k,r] of KIN
 // who has the thing: the last person named before it ("Rex dropped his sword"), if that person is in the picture
 function owner(s,who,own){let at=-1,w='';for(const [k,r] of [['leo','I|me|my|we|our'],...KIN,...own.map(k=>[k,k])])for(const m of s.matchAll(new RegExp('\\b('+r+')\\b','gi')))if(m.index>at){at=m.index;w=k}return who.includes(w)?w:''}
 const POWER=/\b(superpower|super ?power|aura|magic power|power gained|gained (a |the )?(new )?power|powers? (awakened|unlocked|returned|grew)|energy (surged|burst|filled))\b/i;function act(s){if(POWER.test(s))return'powerup';if(has(s,'knock','knocked','knocking','knocks'))return'knock';if(has(s,'hug','hugged','hugging','embrace','embraced'))return'hug';if(has(s,'cry','cried','crying','sad','tears','sobbed','lonely'))return'sad';if(has(s,'ran','run','running','followed','chase','chased'))return'run';if(has(s,'punch','hit','threw','throw','fight','fought'))return'punch';if(has(s,'pass','passes','passed','passing','walk','walked','walking','went','go','goes','going','come','comes','came','through','past','along','stroll','strolled','wander','wandered','leave','leaves','left','enter','entered','arrive','arrived','by the houses','by the windows','past the houses','past the windows'))return'walk';if(has(s,'look','looked','looking','see','saw','watch','watched','point','pointed','stare','stared','noticed'))return'point';if(has(s,'hello','hi','bye','goodbye','wave','waved','waving'))return'wave';if(has(s,'dance','dancing','sing','singing'))return'dance';if(has(s,'clap','clapped','applause'))return'clap';if(has(s,'laugh','laughed','cheer','cheered','happy','won','win'))return'cheer';if(has(s,'sit','sat','sitting'))return'sit';if(has(s,'jump','jumped'))return'jump';if(has(s,'fall','fell'))return'fall';if(has(s,'kneel','knelt','begged'))return'kneel';if(has(s,'shock','shocked','surprised','gasped'))return'shock';return'stand'}
-function effects(s){const f=[];if(POWER.test(s))f.push('aura:gold@leo');const n=s.match(/\b(\d{1,5})\b/);if(has(s,'number','level','wrist'))f.push('number:'+(n?n[1]:'0'));if(has(s,'rain','raining'))f.push('rain');if(has(s,'bell rang','bell rings','bell'))f.push('bell');if(has(s,'monster'))f.push('monster');if(has(s,'exploded','punch'))f.push('flash');if(has(s,'dog'))f.push('dog');if(has(s,'broom','sweeps?'))f.push('broom');if(has(s,'everybody','everyone','whole street','whole town','crowd'))f.push('crowd');if(has(s,'red'))f.push('redlight');if(has(s,'door'))f.push('door');if(has(s,'switch'))f.push('switch');return f}
+function effects(s){const f=[];if(POWER.test(s))f.push('aura:gold@leo');if(has(s,'people','everyone','everybody','crowd','villagers','students','children','neighbours','neighbors')){f.push('crowd');if(has(s,'clap','clapped','clapping','applause'))f.push('crowdclap');else if(has(s,'cheer','cheered','cheering','celebrated'))f.push('crowdcheer');else if(has(s,'wave','waved','waving'))f.push('crowdwave');else if(has(s,'dance','dancing'))f.push('crowddance');else if(has(s,'laugh','laughed','laughing'))f.push('crowdcheer')}const n=s.match(/\b(\d{1,5})\b/);if(has(s,'number','level','wrist'))f.push('number:'+(n?n[1]:'0'));if(has(s,'rain','raining'))f.push('rain');if(has(s,'bell rang','bell rings','bell'))f.push('bell');if(has(s,'monster'))f.push('monster');if(has(s,'exploded','punch'))f.push('flash');if(has(s,'dog'))f.push('dog');if(has(s,'broom','sweeps?'))f.push('broom');if(has(s,'everybody','everyone','whole street','whole town','crowd'))f.push('crowd');if(has(s,'red'))f.push('redlight');if(has(s,'door'))f.push('door');if(has(s,'switch'))f.push('switch');return f}
 // a letter or a number, in any language
 const WORD=/[\p{L}\p{N}]/u
 const CAMS=['wide','close','low','push','orbit','side','top'];export const STORY_BEATS=['town','rule','character','twist','ending-question'];export function storyShape(lines){const n=lines.length;return lines.map((l,i)=>{const s=String(l).toLowerCase();if(i===n-1&&s.includes('?'))return 'ending-question';if(/\b(town|village)\b/.test(s))return 'town';if(/\b(rule|never|always|must|forbidden|law)\b/.test(s))return 'rule';if(/\b(but|suddenly|secret|actually|twist)\b/.test(s))return 'twist';return i===0?'town':i===n-1?'ending-question':'character'})}
