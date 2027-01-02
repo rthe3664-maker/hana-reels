@@ -1,6 +1,6 @@
 // Story text in, finished MP4 out. Everything runs in this browser tab.
 import {calm} from './engine/calm.js'
-import {readStory,direct,words,VOICES} from './engine/director.js?v=3'
+import {readStory,direct,words,VOICES} from './engine/director.js?v=4'
 import {captions} from './myvoice.js'
 import {online} from './online.js'
 import {CASTS} from './lang.js'
@@ -96,7 +96,7 @@ async function aac(sound,n){const w=new Worker(new URL('./vendor/aac-encoder.wor
   }finally{clearTimeout(timer);w.terminate()}}
 // A short break in the connection must not cost somebody a video, so this asks a few times.
 export async function tune(name){let r;for(let i=0;;i++)try{r=await fetch(new URL(`./music/${name}.mp3`,import.meta.url));if(!r.ok)throw 0;r=await r.arrayBuffer();break}catch{if(i>2)throw Error('The music could not be loaded. Check your connection and try again.');await new Promise(o=>setTimeout(o,700*2**i))}const b=await new OfflineAudioContext(2,1,48000).decodeAudioData(r);return [0,1].map(c=>b.getChannelData(c).slice())}
-export const mix=(shots,len,parts,own,volume)=>new Promise((ok,no)=>{const w=new Worker(new URL('./mix.worker.js',import.meta.url),{type:'module'});w.onmessage=e=>{w.terminate();e.data.error?no(Error(e.data.error)):ok(e.data)};w.onerror=e=>{w.terminate();no(Error('The music could not be made. '+(e.message||'')))};w.postMessage({shots,len,parts,own,volume})})
+export const mix=(shots,len,parts,own,volume,bass=document.getElementById('bass')?.checked!==false)=>new Promise((ok,no)=>{const w=new Worker(new URL('./mix.worker.js?v=2',import.meta.url),{type:'module'});w.onmessage=e=>{w.terminate();e.data.error?no(Error(e.data.error)):ok(e.data)};w.onerror=e=>{w.terminate();no(Error('The music could not be made. '+(e.message||'')))};w.postMessage({shots,len,parts,own,volume,bass})})
 export async function encode(len,draw,sound,{v,a},on,stopped=()=>false){
   const N=Math.ceil(len*FPS),mux=new Muxer({target:new ArrayBufferTarget(),video:{codec:plainVideo(v)?'avc':/^vp09/.test(v.codec)?'vp9':'av1',width:v.width,height:v.height,frameRate:FPS},audio:{codec:'aac',sampleRate:48000,numberOfChannels:2},fastStart:'in-memory'})
   let bad;const err=e=>bad=e,ve=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:err});let ae=null;const native=()=>new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:err})
