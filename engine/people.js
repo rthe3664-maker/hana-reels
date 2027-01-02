@@ -241,7 +241,7 @@ export function pose(q,a,t,mood,talk,tl=0){if(q.wheel)q.wheel.rotation.z=t*.35;c
   case'laugh':{const k=Math.abs(s(t*9));by.y+=k*.1;bo.x=-.16+k*.1;ne.x=-.2+k*.14;L(-.75-k*.12,.5);Rr(-.75-k*.12,-.5);break}
   case'cry':ne.x=.34;bo.x=.14;by.y+=s(t*13)*.02;L(-2.1+s(t*8)*.05,.52);Rr(-2.1-s(t*8)*.05,-.52);break
   case'cheer':{const k=Math.abs(s(t*6));by.y+=k*.55;q.legL.position.y=q.legR.position.y=2+k*.55;L(-2.8,-.35+s(t*12)*.15);Rr(-2.8,.35-s(t*12)*.15);ne.x=-.15;break}
-  case'clap':{const k=.5+.5*s(t*14);L(-1.35,.12+k*.36);Rr(-1.35,-.12-k*.36);break}
+  case'hug':{L(-1.25,.55);Rr(-1.25,-.55);q.body.rotation.x=.16;q.neck.rotation.z=.12;break}case'knock':{Rr(-1.45+s(t*7)*.25,-.1);L(.1,.08);q.neck.rotation.y=.25;break}case'look':case'point':{q.neck.rotation.y=.6;Rr(-1.35,-.1);L(.1,.08);break}case'clap':{const k=.5+.5*s(t*14);L(-1.35,.12+k*.36);Rr(-1.35,-.12-k*.36);break}
   case'dance':{const f=t*7.2,k=s(f),h=s(f/2);by.x=h*.22;by.y+=Math.abs(k)*.16-.08;bo.z=h*.12;bo.y=k*.35;ne.z=-h*.16;L(h>0?-2.5+k*.3:-.7-k*.35,h>0?-.35:.25);Rr(h>0?-.7+k*.35:-2.5-k*.3,h>0?-.25:.35);q.legL.rotation.x=k*.42;q.legR.rotation.x=-k*.42;break}
   case'think':Rr(-2.02,-.48);L(-.75,.62);ne.z=.12;ne.x=-.12+s(t*1.4)*.04;break
   case'shrug':{const k=Math.min(1,Math.abs(s(t*1.6))*1.6);L(-.55,-.35-k*.55);Rr(-.55,.35+k*.55);by.y+=k*.06;ne.z=k*.16;break}
