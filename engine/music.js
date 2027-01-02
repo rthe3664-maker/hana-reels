@@ -6,7 +6,7 @@ const mtof=m=>440*2**((m-69)/12)
 const LP=()=>{let y=0;return(x,f)=>y+=(x-y)*(1-Math.exp(-TAU*f/SR))}
 const SVF=()=>{let l=0,b=0;return(x,f,q)=>{const k=2*Math.sin(Math.PI*Math.min(f,9000)/SR);l+=k*b;const h=x-l-q*b;b+=k*h;return [l,b,h]}}
 export function reverb(L,R,wet,size=1){const n=L.length,src=new Float32Array(n);for(let i=0;i<n;i++)src[i]=(L[i]+R[i])*.5;[L,R].forEach((o,c)=>{const acc=new Float32Array(n);for(const d0 of [1557,1617,1491,1422,1277,1356]){const d=Math.floor((d0+c*23)*size*1.9),b=new Float32Array(d);let p=0,z=0;for(let i=0;i<n;i++){const y=b[p];z=y*.62+z*.38;b[p]=src[i]+z*.86;p=(p+1)%d;acc[i]+=y}}for(const d of [556+c*11,441,341+c*7]){const b=new Float32Array(d);let p=0;for(let i=0;i<n;i++){const y=b[p],x=acc[i]-.5*y;b[p]=x;acc[i]=y+.5*x;p=(p+1)%d}}for(let i=0;i<n;i++)o[i]+=acc[i]*wet*.16})}
-export function score(shots,len){sd=7;const n=Math.ceil(len*SR),mk=()=>[new Float32Array(n),new Float32Array(n)],dry=mk(),wetB=mk(),low=new Float32Array(n)
+export function score(shots,len,bass=true){sd=7;const n=Math.ceil(len*SR),mk=()=>[new Float32Array(n),new Float32Array(n)],dry=mk(),wetB=mk(),low=new Float32Array(n)
  const add=(b,at,d,f,g=1,pan=0)=>{const s=Math.round(at*SR),e=Math.min(n,s+Math.floor(d*SR)),l=g*Math.min(1,1-pan),r=g*Math.min(1,1+pan);for(let i=Math.max(0,s);i<e;i++){const v=f((i-s)/SR,(i-s)/SR/d);b[0][i]+=v*l;b[1][i]+=v*r}}
  // sections: quiet until a "drop", back to quiet at "calm"
  const sec=[{a:0,on:false}];for(const s of shots){const on=s.fx.includes('drop')?true:s.fx.includes('calm')?false:null;if(on!==null&&(on!==sec.at(-1).on||on))sec.push({a:s.t0,on})}sec.forEach((s,i)=>s.b=sec[i+1]?.a??len)
@@ -39,7 +39,7 @@ export function score(shots,len){sd=7;const n=Math.ceil(len*SR),mk=()=>[new Floa
   if(s.who.includes('hollow')||h('hollows')){if(!s.quiet){const v=SVF(),v2=SVF();let p=0;add(fx,s.t0+.1,1.1,(t,u)=>{p+=(74+26*Math.sin(t*9)-20*u+rn()*14)/SR;const x=(p%1)*2-1+rn()*.35;return Math.tanh((v(x,520,.25)[1]+v2(x,1150,.3)[1]*.7)*1.5)*Math.sin(Math.PI*u**.6)},.2)}}
   if(h('bell'))add(fx,s.t0,2.4,t=>[1,2.01,2.76,5.4].reduce((a,k,j)=>a+Math.sin(TAU*220*k*t)*Math.exp(-t*(1.4+j))/(j+1),0),.13)
   if(s.fx.some(f=>f.startsWith('number')))add(fx,s.t0,.35,t=>Math.sin(TAU*(660+(t>.09?330:0))*t)*Math.exp(-t*11),.12);if(h('redlight'))add(fx,s.t0,.6,t=>Math.sign(Math.sin(TAU*98*t))*Math.exp(-t*4),.06)}
- reverb(wetB[0],wetB[1],.5,1.25);reverb(fx[0],fx[1],.28,1.1);const O=mk();for(let c=0;c<2;c++)for(let i=0;i<n;i++){const end=Math.min(1,(n-i)/SR/.5);O[c][i]=Math.tanh((dry[c][i]+wetB[c][i]+low[i])*1.15)*end;fx[c][i]=Math.tanh(fx[c][i])*end}
+ if(bass)for(const s of shots){add([low,low],s.t0,.9,t=>Math.tanh(Math.sin(TAU*(58*Math.exp(-t*4)+34)*t)*Math.exp(-t*3.2)*1.6),.3);add(fx,s.t0,.25,t=>Math.tanh(Math.sin(TAU*120*t)*Math.exp(-t*18)),.16)}reverb(wetB[0],wetB[1],.5,1.25);reverb(fx[0],fx[1],.28,1.1);const O=mk();for(let c=0;c<2;c++)for(let i=0;i<n;i++){const end=Math.min(1,(n-i)/SR/.5);O[c][i]=Math.tanh((dry[c][i]+wetB[c][i]+low[i])*1.15)*end;fx[c][i]=Math.tanh(fx[c][i])*end}
  return {music:O,fx}}
 // Deep voice for the thing in the sky: slowed, doubled and echoed. 24 kHz in and out.
 export function deepVoice(a,rate=.74){const n=Math.floor(a.length/rate),o=new Float32Array(n+9600),at=(p)=>{const i=Math.floor(p),f=p-i;return (a[i]||0)*(1-f)+(a[i+1]||0)*f};for(let i=0;i<n;i++)o[i]=at(i*rate);const m=Float32Array.from(o);for(let i=0;i<o.length;i++){o[i]=Math.tanh((m[i]*1.1+(m[i-430]||0)*.45+at(i*rate*.985)*.45)*1.2)*.8;o[i]+=(o[i-2900]||0)*.24+(o[i-5300]||0)*.12}return o}
