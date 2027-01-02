@@ -1,6 +1,6 @@
 // Story text in, finished MP4 out. Everything runs in this browser tab.
 import {calm} from './engine/calm.js'
-import {readStory,direct,words,VOICES} from './engine/director.js?v=7'
+import {readStory,direct,words,VOICES} from './engine/director.js?v=8'
 import {captions} from './myvoice.js'
 import {online} from './online.js'
 import {CASTS} from './lang.js'
